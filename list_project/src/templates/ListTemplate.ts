@@ -21,36 +21,36 @@ export default class ListTemplate implements DOMList{
         this.ul.innerHTML=""
     }
 
-    render(fullList: FullList): void{
+    render(fullList: FullList): void {
         this.clear()
 
-        fullList.list.forEach(item=> {
-            const li= document.createElement("li") as HTMLLIElement
+        fullList.list.forEach(item => {
+            const li = document.createElement("li") as HTMLLIElement
             li.className = "item"
 
             const check = document.createElement("input") as HTMLInputElement
-            check.type ="checkbox"
+            check.type = "checkbox"
             check.id = item.id
             check.tabIndex = 0
             check.checked = item.checked
             li.append(check)
 
-            check.addEventListener("change", ()=>{
+            check.addEventListener("change", () => {
                 item.checked = !item.checked
                 fullList.save()
             })
 
             const label = document.createElement("label") as HTMLLabelElement
-            label.htmlFor = label.id
+            label.htmlFor = item.id 
             label.textContent = item.item
             li.append(label)
 
             const button = document.createElement("button") as HTMLButtonElement
-            button.className ="button"
-            button.textContent="X"
-            button.append(button)
+            button.className = "button"
+            button.textContent = "X"
+            li.append(button) 
 
-            button.addEventListener("click", ()=>{
+            button.addEventListener("click", () => {
                 fullList.removeItem(item.id)
                 this.render(fullList)
             })
@@ -58,6 +58,4 @@ export default class ListTemplate implements DOMList{
             this.ul.append(li)
         })
     }
-
-
 }
